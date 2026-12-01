@@ -75,7 +75,46 @@
     el.style.setProperty("--dx", (spineX - r.left).toFixed(1) + "px");
     el.style.setProperty("--dy", (centreY - (r.top + h / 2)).toFixed(1) + "px");
     el.style.setProperty("--fs", (fsTarget / s).toFixed(3) + "px");
+    el.setAttribute("data-s", s.toFixed(4));
+    el.setAttribute("data-fs", fsTarget);
     book.classList.toggle("is-solo", solo);
+  }
+
+  /* Sharpness: a book enlarged with transform: scale() inside a 3D scene is
+     painted at its small size and then stretched, so on phones (Safari above
+     all) the summary text and the cover go soft. Once the opening animation
+     has finished, swap the scale for the real size: same position on screen,
+     but the browser now draws the text and cover at full resolution. */
+  var settleTimer = null;
+  function settle(book) {
+    if (current !== book) return;
+    var el = book.querySelector(".rbook-3d");
+    var stage = book.querySelector(".rbook-stage");
+    var s = parseFloat(el.getAttribute("data-s")) || 1;
+    var w = stage.offsetWidth, h = stage.offsetHeight;
+    el.style.transition = "none";
+    el.style.width = (w * s).toFixed(1) + "px";
+    el.style.height = (h * s).toFixed(1) + "px";
+    el.style.top = ((h - h * s) / 2).toFixed(1) + "px";
+    el.style.right = "auto"; el.style.bottom = "auto";
+    el.style.setProperty("--s", "1");
+    el.style.setProperty("--fs", el.getAttribute("data-fs") + "px");
+    void el.offsetWidth;
+    el.style.transition = "";
+    book.classList.add("is-settled");
+  }
+  function unsettle(book) {
+    clearTimeout(settleTimer);
+    if (!book || !book.classList.contains("is-settled")) return;
+    var el = book.querySelector(".rbook-3d");
+    var s = parseFloat(el.getAttribute("data-s")) || 1;
+    el.style.transition = "none";
+    el.style.width = el.style.height = el.style.top = el.style.right = el.style.bottom = "";
+    el.style.setProperty("--s", s.toFixed(4));
+    el.style.setProperty("--fs", (parseFloat(el.getAttribute("data-fs")) / s).toFixed(3) + "px");
+    void el.offsetWidth;
+    el.style.transition = "";
+    book.classList.remove("is-settled");
   }
 
   function lockScroll(on) {
@@ -93,6 +132,7 @@
   function open(book, m) {
     clearTimeout(openTimer); clearTimeout(closeTimer);
     if (current && current !== book) close(true);
+    unsettle(book);
     if (m === "focus") lockScroll(true);           // lock first so the layout is final
     layout(book, m);
     current = book; mode = m;
@@ -102,6 +142,7 @@
     backdrop.classList.toggle("on", m === "focus");
     var page = book.querySelector(".rbook-page");
     page.scrollTop = 0;
+    settleTimer = setTimeout(function () { settle(book); }, 620);
     if (m === "focus") {
       var btn = book.querySelector(".rbook-close");
       setTimeout(function () { if (current === book && btn) btn.focus({ preventScroll: true }); }, 60);
@@ -112,6 +153,7 @@
     clearTimeout(openTimer); clearTimeout(closeTimer);
     if (!current) return;
     var book = current, wasFocus = mode === "focus";
+    unsettle(book);
     current = null; mode = null;
     book.classList.remove("is-open", "is-focus");
     book.setAttribute("aria-expanded", "false");
