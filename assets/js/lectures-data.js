@@ -14,6 +14,15 @@
 window.AFJ_LECTURES = [
 
   {
+    title: "Islamic Governance: An Examination of Shi'i Scholarly Opinions",
+    speaker: "Sayed Jawad Qazwini",
+    date: "2015-10-22",
+    category: "Lectures",
+    about: "On the 7th night of Muharram, Sayed Jawad Qazwini sets out the ideal principles and requirements of Islamic governance, then examines four views on establishing an Islamic government: that there can be none without an Imam Ma'soum, the guardianship of the scholars, an Islamic shura (council), and a people's government. Centred on Surah al-Nisa, verse 58.",
+    youtube: "KtUqHpx8qRM"
+  },
+
+  {
     title: "Fatema Zainab",
     category: "AFJ Events",
     about: "Our Al-Quds Day event.",
