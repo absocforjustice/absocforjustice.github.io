@@ -23,6 +23,12 @@ window.AFJ_LECTURES = [
   },
 
   {
+    title: "Lessons from Karbala",
+    category: "AFJ Events",
+    youtube: "Yy20Go8YWJM"
+  },
+
+  {
     title: "Fatema Zainab",
     category: "AFJ Events",
     about: "Our Al-Quds Day event.",
