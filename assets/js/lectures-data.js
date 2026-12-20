@@ -25,6 +25,7 @@ window.AFJ_LECTURES = [
   {
     title: "Lessons from Karbala",
     category: "AFJ Events",
+    about: "Imam Hussain ibn Ali عَلَيْهِ ٱلسَّلَامُ, grandson of the Prophet Muhammad and his family, refused to give allegiance to the tyrant Yazid and was martyred at Karbala on the day of Ashura, 61 AH, alongside around 72 companions and family members. His stand remains the ultimate symbol of rising against oppression whatever the cost: every day is Ashura, every land is Karbala.",
     youtube: "Yy20Go8YWJM"
   },
 
