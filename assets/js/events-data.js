@@ -18,6 +18,27 @@
 window.AFJ_EVENTS = [
 
   {
+    title: "Muslims in Britain: Navigating an Era of Rising Islamophobia",
+    date: "2026-12-11",
+    start: "18:00",
+    place: "Bentham House, University College London, LG26",
+    city: "London",
+    about: "A talk on the state of Islamophobia in Britain today and how Muslims can respond, hosted by ABSoc for Justice with Ahlulbayt Islamic Societies from across London. Students welcome.",
+    speakers: ["Raza Kazim, campaigner and activist"],
+    image: "assets/img/events/muslims-in-britain.jpeg"
+  },
+
+  {
+    title: "Duaa Kumayl Discussion Circle: A Muslim\u2019s Duty to Stand for Justice",
+    date: "2026-12-03",
+    start: "17:30",
+    place: "Dreadnought Building, University of Greenwich",
+    city: "London",
+    about: "ABSoc for Justice and Greenwich ABSoc present a Duaa Kumayl discussion circle. What would you sacrifice for God?",
+    image: "assets/img/events/duaa-kumayl-discussion-circle.jpeg"
+  },
+
+  {
     title: "Guide to Islamic Activism",
     date: "2026-11-14",
     start: "17:00",
