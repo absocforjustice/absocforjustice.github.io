@@ -41,5 +41,5 @@ window.AFJ_SEND = (function () {
     "body": "Your letter looks too short — please check it before sending."
   };
 
-  return { enabled: function () { return !!URL; }, send: send, count: count, show: show, validEmail: validEmail, MESSAGES: MESSAGES };
+  return { url: URL, enabled: function () { return !!URL; }, send: send, count: count, show: show, validEmail: validEmail, MESSAGES: MESSAGES };
 })();
