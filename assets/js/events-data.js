@@ -23,7 +23,7 @@ window.AFJ_EVENTS = [
     start: "18:00",
     place: "Bentham House, University College London, LG26",
     city: "London",
-    about: "A talk on the state of Islamophobia in Britain today and how Muslims can respond, hosted by ABSoc for Justice with Ahlulbayt Islamic Societies from across London. Students welcome.",
+    about: "ABSoc For Justice \u2014 in collaboration with UCL, SOAS, Greenwich, LSE, Kingston and Imperial AhlulBayt Islamic Societies \u2014 invites you to join. How do we as a community combat the continued demonisation of Muslims? Join us as we explore the rise of the Islamophobic far-right in Britain \u2014 enabled by the manufactured environment of hate against Muslims.",
     speakers: ["Raza Kazim, campaigner and activist"],
     image: "assets/img/events/muslims-in-britain.jpeg"
   },
