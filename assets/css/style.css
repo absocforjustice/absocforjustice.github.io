@@ -1050,7 +1050,8 @@ form.afj-form { display: grid; gap: 1rem; }
   margin: 1.1rem 0 .5rem; text-align: left;
 }
 
-.camp-hero-ar--hadith { font-size: clamp(1.15rem, 2.1vw, 1.45rem) !important; line-height: 1.9; text-align: right; }
+.camp-hero-ar--hadith { font-family: "Noto Naskh Arabic", "Amiri", serif !important; font-weight: 600 !important; font-size: clamp(1.2rem, 2.2vw, 1.55rem) !important; line-height: 2.05; text-align: right; }
+.ar-naskh { font-family: "Noto Naskh Arabic", "Amiri", serif; font-weight: 600; }
 .camp-hero-cite { font-size: .85rem !important; letter-spacing: .04em; opacity: .8; margin-top: -.2rem; }
 
 .camp-sub { font-size: 1.15rem; margin: 1.4rem 0 .6rem; color: var(--green-800); letter-spacing: .02em; }
