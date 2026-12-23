@@ -29,12 +29,13 @@ window.AFJ_EVENTS = [
   },
 
   {
-    title: "Duaa Kumayl Discussion Circle: A Muslim\u2019s Duty to Stand for Justice",
+    title: "A Muslim\u2019s Duty to Stand for Justice: What Would You Sacrifice for God?",
     date: "2026-12-03",
     start: "17:30",
     place: "Dreadnought Building, University of Greenwich",
     city: "London",
-    about: "ABSoc for Justice and Greenwich ABSoc present a Duaa Kumayl discussion circle. What would you sacrifice for God?",
+    about: "ABSoc For Justice x Greenwich ABSoc invite you to our Duaa Kumayl and Discussion Circle.",
+    topics: ["How believers are required to renounce worldly attachments for a higher purpose.", "How this ties into supporting political struggles for justice."],
     image: "assets/img/events/duaa-kumayl-discussion-circle.jpeg"
   },
 
