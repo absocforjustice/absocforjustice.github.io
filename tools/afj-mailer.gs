@@ -10,10 +10,11 @@
  * assets/js/auto-send.js on the website.
  *
  * Only the recipients listed in TARGETS can ever be emailed, so the script
- * cannot be misused to send mail to anyone else. For "write to your MP"
- * campaigns the recipient is the supporter's own MP, looked up from their
- * postcode in the official UK Parliament Members API, and only an
- * @parliament.uk address is ever used.
+ * cannot be misused to send mail to anyone else.
+ *
+ * It also answers "find your MP" lookups (GET ?action=mp&postcode=...) for the
+ * write-to-your-MP pages, using the official UK Parliament Members API. Those
+ * letters are sent by supporters from their own email, never by this script.
  */
 
 var TARGETS = {
@@ -24,10 +25,6 @@ var TARGETS = {
   "city-divest": {
     to: "enquiries@city.ac.uk,studentcentre@citystgeorges.ac.uk",
     subject: "Call for City St George's to Divest from Genocide"
-  },
-  "bahrain-mp": {
-    mp: true,                         // sent to the supporter's own MP, found from their postcode
-    subject: "Urgent concerns about the UK's relationship with Bahrain"
   }
 };
 

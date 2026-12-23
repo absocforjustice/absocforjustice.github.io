@@ -10,7 +10,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <script>document.documentElement.className+=" js";</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=20261223f">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261223g">
   <link rel="icon" href="assets/img/afj-logo.jpeg">
 </head>
 <body>
@@ -69,8 +69,8 @@
         <p>Write to your MP and demand the UK suspend its security funding to Bahrain, condemn the mass trial of Shia scholars and sanction the officials responsible for torture.</p>
         <ol class="action-steps">
           <li><span>1</span><div>Enter your postcode &mdash; we&rsquo;ll find your MP for you.</div></li>
-          <li><span>2</span><div>Add your name<span class="auto-only"> and email</span> &mdash; you can edit the letter too.</div></li>
-          <li><span>3</span><div>Press <strong>Send my email</strong>.<span class="auto-only"> Your letter goes straight to your MP &mdash; that&rsquo;s it.</span><span class="manual-only"> Your email opens with everything filled in &mdash; just tap send.</span></div></li>
+          <li><span>2</span><div>Add your name &mdash; you can edit the letter too.</div></li>
+          <li><span>3</span><div>Press <strong>Send from my email</strong>. Your own email opens with your MP&rsquo;s address and the letter filled in &mdash; just tap send.</div></li>
         </ol>
       </div>
 
@@ -78,7 +78,6 @@
         <div class="af-row">
           <label><span class="lbl">Your postcode <em>*</em></span><input type="text" id="b-postcode" placeholder="e.g. WC1E 6BT" autocomplete="postal-code" autocapitalize="characters" required></label>
           <label><span class="lbl">Your name <em>*</em></span><input type="text" id="b-name" placeholder="Your full name" autocomplete="name" required></label>
-          <label class="auto-only"><span class="lbl">Your email <em>*</em></span><input type="email" id="b-email" placeholder="you@example.com" autocomplete="email"></label>
         </div>
         <p class="af-findmp">Don&rsquo;t know your MP? <a href="https://members.parliament.uk/members/commons" target="_blank" rel="noopener">Find my MP on the UK Parliament website &rarr;</a></p>
         <p class="af-mp" id="b-mp" aria-live="polite" hidden></p>
@@ -87,17 +86,14 @@
           <textarea id="b-body" rows="18"></textarea>
         </label>
         <p class="af-to">To: <span id="b-to">your MP (enter your postcode)</span></p>
-        <p class="af-count" id="b-count" hidden></p>
-        <p class="af-error" id="b-error" role="alert" hidden></p>
-        <input type="text" name="website" class="af-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="af-buttons">
-          <button type="submit" class="btn btn-primary af-send">Send my email</button>
+                <p class="af-error" id="b-error" role="alert" hidden></p>
+                <div class="af-buttons">
+          <button type="submit" class="btn btn-primary af-send">Send from my email</button>
           <a class="btn btn-outline" id="b-gmail" href="#" target="_blank" rel="noopener">Send with Gmail</a>
           <button type="button" class="btn btn-outline" id="b-copy">Copy letter</button>
           <a class="btn btn-outline" href="https://members.parliament.uk/members/commons" target="_blank" rel="noopener">Find my MP</a>
         </div>
-        <p class="af-note auto-only">Your letter goes straight to your MP&rsquo;s parliamentary email, sent by ABSoc for Justice and signed with your name and postcode. Your email is added as the reply address, so your MP can answer you directly. Prefer to send it yourself? Use &ldquo;Send with Gmail&rdquo; or copy the letter.</p>
-        <p class="af-note manual-only">&ldquo;Send my email&rdquo; opens the email app on your phone or computer. If nothing opens, use &ldquo;Send with Gmail&rdquo;, or copy the letter and paste it into any email.</p>
+        <p class="af-note">The letter is sent from your own email account, so your MP can see you are their constituent and reply to you directly. &ldquo;Send from my email&rdquo; opens the email app on your phone or computer; if nothing opens, use &ldquo;Send with Gmail&rdquo;, or copy the letter and paste it into any email.</p>
         <p class="af-note">Can&rsquo;t find your MP? <a href="https://members.parliament.uk/members/commons" target="_blank" rel="noopener">Find MPs on the UK Parliament website</a>.</p>
         <div class="af-thanks" id="b-thanks" hidden>
           <h3>Thank you</h3>
@@ -166,6 +162,6 @@
 
   <script src="assets/js/main.js?v=20261108a"></script>
   <script src="assets/js/auto-send.js?v=20261223a"></script>
-  <script src="assets/js/take-action-bahrain.js?v=20261223a"></script>
+  <script src="assets/js/take-action-bahrain.js?v=20261223b"></script>
 </body>
 </html>

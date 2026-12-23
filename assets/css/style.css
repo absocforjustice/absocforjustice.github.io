@@ -667,7 +667,7 @@ form.afj-form { display: grid; gap: 1rem; }
 
 /* ---------- Footer ---------- */
 .site-footer { position: relative; overflow: hidden; background: radial-gradient(120% 90% at 50% 110%, #3a0d10 0%, #1c0607 55%, #120404 100%); color: #d9cfc4; padding: 4.2rem 0 1.8rem; border-top: 1px solid rgba(200,162,74,.25); }
-.footer-watermark { position: absolute; left: 50%; bottom: -.18em; transform: translateX(-50%); font-family: "Amiri", Georgia, serif; font-weight: 700; font-size: clamp(9rem, 26vw, 22rem); line-height: 1; letter-spacing: .02em; color: rgba(255,255,255,.035); pointer-events: none; user-select: none; white-space: nowrap; }
+.footer-watermark { position: absolute; left: 50%; bottom: .04em; transform: translateX(-50%); font-family: "Amiri", Georgia, serif; font-weight: 700; font-size: clamp(8rem, 22vw, 19rem); line-height: 1.3; letter-spacing: .02em; color: rgba(255,255,255,.035); pointer-events: none; user-select: none; white-space: nowrap; }
 .site-footer .container { position: relative; }
 .footer-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1fr; gap: 2.4rem; margin-bottom: 3rem; }
 @media (max-width: 900px) { .footer-grid { grid-template-columns: 1fr 1fr 1fr; } .footer-brand { grid-column: 1 / -1; } }

@@ -9,9 +9,9 @@
   var SUBJECT = "Urgent concerns about the UK's relationship with Bahrain";
   var API = "https://members-api.parliament.uk/api";
   var $ = function (id) { return document.getElementById(id); };
-  var pcEl = $("b-postcode"), nameEl = $("b-name"), emailEl = $("b-email"), bodyEl = $("b-body"), subjEl = $("b-subject");
-  var mpBox = $("b-mp"), toEl = $("b-to"), err = $("b-error"), gmail = $("b-gmail"), sendBtn = form.querySelector(".af-send");
-  var AUTO = window.AFJ_SEND && AFJ_SEND.enabled();
+  var pcEl = $("b-postcode"), nameEl = $("b-name"), bodyEl = $("b-body"), subjEl = $("b-subject");
+  var mpBox = $("b-mp"), toEl = $("b-to"), err = $("b-error"), gmail = $("b-gmail");
+  var LOOKUP = window.AFJ_SEND && AFJ_SEND.url;   // AFJ's script is only used to look up the MP; letters are sent from the supporter's own email
   var mp = null, edited = false, lookupFor = "", timer = null;
 
   function normPC(v) {
@@ -57,7 +57,7 @@
   }
   // 1) AFJ's mailer (server-side lookup)  2) the Parliament API directly from the browser
   function lookupViaMailer(pc) {
-    if (!AUTO || !AFJ_SEND.url) return Promise.reject();
+    if (!LOOKUP) return Promise.reject();
     return getJSON(AFJ_SEND.url + "?action=mp&postcode=" + encodeURIComponent(pc)).then(function (j) {
       if (j && j.ok && j.name) return j; throw 0;
     });
@@ -94,10 +94,9 @@
   function esc(s) { return String(s || "").replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   function fail(msg, el) { err.textContent = msg; err.hidden = false; if (el) el.focus(); return false; }
-  function valid(needEmail) {
+  function valid() {
     if (!validPC(pcEl.value)) return fail("Please enter your full UK postcode so we can find your MP.", pcEl);
     if (!nameEl.value.trim()) return fail("Please add your name so the letter can be signed.", nameEl);
-    if (needEmail && !AFJ_SEND.validEmail(emailEl.value.trim())) return fail("Please add your email address so your MP can reply to you.", emailEl);
     err.hidden = true; return true;
   }
   function openMail() {
@@ -126,29 +125,9 @@
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
-    if (!AUTO) { if (!valid()) return; openMail(); setTimeout(thanks, 600); return; }
-    if (!valid(true)) return;
-    if (/\[MP's name\]|\[Your name\]|\[postcode\]/.test(bodyEl.value)) return fail("Please fill in the parts of the letter in [square brackets] first.");
-    sendBtn.disabled = true; sendBtn.textContent = "Sending…";
-    AFJ_SEND.send(CAMPAIGN, {
-      name: nameEl.value.trim(), email: emailEl.value.trim(), postcode: normPC(pcEl.value), subject: subjEl.value, body: bodyEl.value,
-      website: form.querySelector('[name="website"]').value
-    }).then(function (res) {
-      sendBtn.disabled = false; sendBtn.textContent = "Send my email";
-      if (res.ok) {
-        if (res.count) AFJ_SEND.show($("b-count"), res.count);
-        thanks("Your letter has been sent to " + (res.mp || (mp && mp.name) || "your MP") + ". Thank you! Now multiply it: send this page to five friends.");
-      } else if (res.error === "no-mp") {
-        fail("We couldn\u2019t find an MP for that postcode. Please check it, or use \u201cSend with Gmail\u201d and add your MP\u2019s email.", pcEl);
-      } else if (AFJ_SEND.MESSAGES[res.error]) {
-        fail(AFJ_SEND.MESSAGES[res.error], res.error === "email" ? emailEl : null);
-      } else {
-        fail("We couldn\u2019t send it automatically just now, so your email app is opening with the letter ready \u2014 just tap send.");
-        openMail(); setTimeout(thanks, 600);
-      }
-    });
+    if (!valid()) return;
+    openMail(); setTimeout(thanks, 600);
   });
-  if (AUTO) AFJ_SEND.count(CAMPAIGN, $("b-count"));
   gmail.addEventListener("click", function (e) { if (!valid()) { e.preventDefault(); return; } setTimeout(thanks, 600); });
   $("b-copy").addEventListener("click", function () {
     if (!valid()) return;
