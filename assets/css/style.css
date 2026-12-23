@@ -903,6 +903,8 @@ form.afj-form { display: grid; gap: 1rem; }
 .af-choice span { color: var(--muted); font-size: .88rem; }
 .af-fm { display: grid; gap: 1rem; }
 .af-fm[hidden] { display: none; }
+.af-findmp { margin: -.3rem 0 .8rem; font-size: .88rem; color: var(--muted); }
+.af-findmp a { font-weight: 700; text-decoration: underline; color: var(--green-800); }
 .af-mp { margin: -.2rem 0 .9rem; padding: .65rem .9rem; border-radius: 8px; background: #f4ece0; font-size: .92rem; color: var(--ink); }
 .af-mp.is-ok { background: #eef6ea; border-left: 3px solid #3d7a3a; }
 .af-mp a { text-decoration: underline; font-weight: 600; }
