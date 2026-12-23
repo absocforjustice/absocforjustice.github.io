@@ -1034,6 +1034,9 @@ form.afj-form { display: grid; gap: 1rem; }
   margin: 1.1rem 0 .5rem; text-align: left;
 }
 
+.camp-hero-ar--hadith { font-size: clamp(1.15rem, 2.1vw, 1.45rem) !important; line-height: 1.9; text-align: right; }
+.camp-hero-cite { font-size: .85rem !important; letter-spacing: .04em; opacity: .8; margin-top: -.2rem; }
+
 /* Britain campaign: National / Students parts */
 .brit-tabs { display: flex; gap: .5rem; flex-wrap: wrap; margin: 0 0 1.4rem; }
 .brit-tabs a {
